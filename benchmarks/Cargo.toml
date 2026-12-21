@@ -1,0 +1,32 @@
+[package]
+name = "benchmarks"
+description = "Criterion benchmarks for docs/10-performance. Results are recorded with their environment in docs/10-performance/benchmarks.md."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dev-dependencies]
+concurrency-examples.workspace = true
+criterion.workspace = true
+intermediate-examples.workspace = true
+
+[[bench]]
+name = "dispatch"
+harness = false
+
+[[bench]]
+name = "memory"
+harness = false
+
+[[bench]]
+name = "false_sharing"
+harness = false
+
+[[bench]]
+name = "parallel"
+harness = false
+
+[lints]
+workspace = true

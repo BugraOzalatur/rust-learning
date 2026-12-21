@@ -1,0 +1,25 @@
+{
+  "input": {"path": "sales.csv", "format": "csv"},
+  "schema": [
+    {"name": "id", "type": "int"},
+    {"name": "region", "type": "string"},
+    {"name": "product", "type": "string"},
+    {"name": "qty", "type": "int"},
+    {"name": "price", "type": "float"},
+    {"name": "day", "type": "string"}
+  ],
+  "derive": [{"name": "revenue", "op": "mul", "left": "qty", "right": "price"}],
+  "filter": [{"column": "qty", "op": "ge", "value": 2}],
+  "aggregate": {
+    "group_by": ["region"],
+    "metrics": [
+      {"name": "orders", "fn": "count"},
+      {"name": "units", "fn": "sum", "column": "qty"},
+      {"name": "revenue", "fn": "sum", "column": "revenue"},
+      {"name": "avg_price", "fn": "mean", "column": "price"},
+      {"name": "max_order", "fn": "max", "column": "revenue"}
+    ]
+  },
+  "output": {"path": "revenue_by_region.csv", "format": "csv"},
+  "errors": {"max_rejects": 1000, "rejects_path": "rejects.ndjson"}
+}

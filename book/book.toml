@@ -1,0 +1,29 @@
+[book]
+title = "Rust Engineering Handbook"
+authors = ["The rust-engineering-handbook contributors"]
+language = "en"
+# Single source of truth: the book renders docs/ directly (DECISIONS.md, D-004).
+src = "../docs"
+
+[rust]
+# Snippets are compiled by `mdbook test` with the same edition as the workspace.
+edition = "2024"
+
+[build]
+build-dir = "build"
+create-missing = false
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "ayu"
+git-repository-url = ""
+additional-js = []
+
+[output.html.search]
+enable = true
+
+[output.html.fold]
+enable = true
+level = 1
+
+[preprocessor.links]

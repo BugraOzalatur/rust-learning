@@ -1,0 +1,27 @@
+[package]
+name = "metrics-collector"
+description = "Advanced application: real-time StatsD-style metrics collector with bounded histograms, cardinality limits and Prometheus export."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "collectord"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+clap.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "sync", "time", "net", "signal"] }
+tokio-util.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+reqwest.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,16 @@
+[package]
+name = "ttl-cache"
+description = "Advanced application: sharded in-memory LRU cache with TTL, bounded sweeping and single-flight loading."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+proptest.workspace = true
+
+[lints]
+workspace = true

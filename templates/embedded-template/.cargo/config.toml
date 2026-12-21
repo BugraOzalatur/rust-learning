@@ -1,0 +1,8 @@
+# Bare-metal linking: cortex-m-rt's linker script (which includes memory.x).
+[target.thumbv7em-none-eabihf]
+rustflags = ["-C", "link-arg=-Tlink.x"]
+# runner = "probe-rs run --chip STM32F411CEUx"   # flash + run with `cargo run`, needs probe-rs and hardware
+
+[alias]
+# `cargo fw` = build the firmware; plain `cargo test` runs logic tests on the host.
+fw = "build --release --target thumbv7em-none-eabihf"

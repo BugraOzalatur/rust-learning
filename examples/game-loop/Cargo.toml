@@ -1,0 +1,11 @@
+[package]
+name = "game-loop"
+description = "Engine-free game architecture for docs/27-games: fixed-timestep loop, data-oriented world, deterministic simulation."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

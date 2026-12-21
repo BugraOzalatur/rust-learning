@@ -1,0 +1,48 @@
+# Local stack: PostgreSQL, the API, and two workers. `docker compose up --build`.
+# The password is a local-development placeholder; production reads DATABASE_URL from a secret store.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: jobs
+      POSTGRES_PASSWORD: local-dev-only
+      POSTGRES_DB: jobs
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jobs -d jobs"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build: .
+    command: ["api"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://jobs:local-dev-only@db:5432/jobs
+    ports:
+      - "8080:8080"
+    stop_grace_period: 30s
+
+  worker:
+    build: .
+    command: ["worker"]
+    deploy:
+      replicas: 2
+    depends_on:
+      api:
+        condition: service_healthy   # the API applies migrations at startup
+    environment:
+      DATABASE_URL: postgres://jobs:local-dev-only@db:5432/jobs
+      HEALTHCHECK_ADDR: 127.0.0.1:9090
+      QUEUES: default
+      CONCURRENCY: "8"
+      LEASE_SECS: "10"
+      SHUTDOWN_GRACE_SECS: "15"
+    stop_grace_period: 30s
+
+volumes:
+  pgdata:

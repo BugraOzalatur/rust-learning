@@ -1,0 +1,30 @@
+[package]
+name = "dataproc"
+description = "Production application C: streaming, parallel CSV/NDJSON processing engine with filtering, derivation, aggregation, backpressure and error budgets."
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "dproc"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+# RFC 4180 parsing (quotes, embedded newlines) and writing; mature, MIT/Unlicense.
+csv = "1.4.0"
+serde.workspace = true
+serde_json.workspace = true
+# Atomic output: write to a temporary file in the target directory, then rename.
+tempfile.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+csv = "1.4.0"
+proptest.workspace = true
+
+[lints]
+workspace = true

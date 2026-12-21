@@ -1,0 +1,10 @@
+/target/
+**/target/
+/book/build/
+*.profraw
+*.profdata
+flamegraph.svg
+perf.data*
+.env
+.idea/
+.DS_Store

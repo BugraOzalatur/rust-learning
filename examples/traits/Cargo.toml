@@ -1,0 +1,11 @@
+[package]
+name = "traits-examples"
+description = "Trait design and implementation in depth, for docs/07-generics-traits."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

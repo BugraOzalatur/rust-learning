@@ -1,0 +1,10 @@
+# Repository-wide Cargo configuration.
+# Kept minimal: target-specific flags belong to the isolated workspaces that need them.
+
+[alias]
+# Full local quality gate, mirroring CI (see VERIFICATION.md).
+lint = "clippy --workspace --all-targets -- -D warnings"
+docs = "doc --workspace --no-deps"
+
+[term]
+color = "auto"

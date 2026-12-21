@@ -1,0 +1,20 @@
+[package]
+name = "telemetry"
+description = "Production telemetry building blocks for docs/30: structured logging setup and a lock-free latency histogram with Prometheus text output."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+error-handling.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

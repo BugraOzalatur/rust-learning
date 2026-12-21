@@ -1,0 +1,14 @@
+[package]
+name = "my-app"
+description = "Binary: reads readings from stdin and prints a summary."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+my-core.workspace = true
+
+[lints]
+workspace = true

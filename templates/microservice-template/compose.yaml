@@ -1,0 +1,14 @@
+services:
+  my-service:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"   # bind to localhost only on the host
+    environment:
+      RUST_LOG: info
+      APP_SERVICE_NAME: my-service
+      APP_SHUTDOWN_GRACE_SECS: "20"
+    # Must exceed APP_SHUTDOWN_GRACE_SECS so the app can drain before SIGKILL.
+    stop_grace_period: 30s
+    read_only: true
+    security_opt:
+      - no-new-privileges:true

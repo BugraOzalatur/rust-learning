@@ -1,0 +1,26 @@
+[package]
+name = "my-desktop"        # rename
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"      # eframe 0.38 requires 1.95
+description = "Desktop GUI template (egui/eframe): testable app state, thin immediate-mode UI."
+license = "MIT OR Apache-2.0"
+
+[workspace]
+
+[dependencies]
+eframe = "0.38.0"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+dbg_macro = "warn"

@@ -1,0 +1,18 @@
+{
+  "input": {"path": "sales.ndjson", "format": "ndjson"},
+  "schema": [
+    {"name": "id", "type": "int"},
+    {"name": "region", "type": "string"},
+    {"name": "qty", "type": "int"},
+    {"name": "price", "type": "float"}
+  ],
+  "derive": [{"name": "revenue", "op": "mul", "left": "qty", "right": "price"}],
+  "filter": [
+    {"column": "revenue", "op": "gt", "value": 5000},
+    {"column": "region", "op": "in", "value": ["north", "coastal"]}
+  ],
+  "select": ["id", "region", "revenue"],
+  "output": {"path": "large_orders.ndjson", "format": "ndjson"},
+  "errors": {"max_rejects": 1000, "rejects_path": "rejects.ndjson"},
+  "execution": {"batch_rows": 4096, "max_in_flight": 16}
+}

@@ -1,0 +1,36 @@
+[package]
+name = "my-lib"            # rename
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "One-line description of the library."
+license = "MIT OR Apache-2.0"
+repository = "https://example.invalid/my-lib"   # set before publishing
+readme = "README.md"
+keywords = []
+categories = []
+
+# A standalone workspace, so the template can be copied anywhere.
+[workspace]
+
+[features]
+default = []
+# Optional functionality behind a feature flag; keep the default build small.
+serde = ["dep:serde"]
+
+[dependencies]
+serde = { version = "1.0.230", features = ["derive"], optional = true }
+thiserror = "2.0.21"
+
+[dev-dependencies]
+serde_json = "1.0.157"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+dbg_macro = "warn"

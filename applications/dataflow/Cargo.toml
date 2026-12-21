@@ -1,0 +1,18 @@
+[package]
+name = "dataflow"
+description = "Advanced application: parallel staged pipeline with ordered output, bounded memory, backpressure and fail-fast error handling."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+rayon.workspace = true
+
+[lints]
+workspace = true

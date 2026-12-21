@@ -1,0 +1,17 @@
+[package]
+name = "hexagonal-example"
+description = "A small hexagonal (ports and adapters) application for docs/13-architecture."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints]
+workspace = true

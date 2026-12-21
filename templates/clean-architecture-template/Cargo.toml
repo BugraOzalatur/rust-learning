@@ -1,0 +1,33 @@
+# Clean architecture as a workspace: each layer is a crate, so the dependency rule
+# (inner layers never depend on outer ones) is enforced by Cargo, not by discipline.
+#
+#   presentation ──▶ application ──▶ domain
+#        │                ▲
+#        └──▶ infrastructure (implements application ports)
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+thiserror = "2.0.21"
+tempfile = "3.27.0"
+domain = { path = "crates/domain" }
+application = { path = "crates/application" }
+infrastructure = { path = "crates/infrastructure" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"

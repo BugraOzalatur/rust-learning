@@ -1,0 +1,142 @@
+# Root workspace for the Rust Engineering Handbook.
+#
+# Only host-portable, stable-Rust crates are members of this workspace.
+# Embedded, WebAssembly, nightly-only and platform-specific projects live in
+# isolated workspaces (see DECISIONS.md, D-003) so `cargo test --workspace`
+# always works on a stock stable toolchain.
+
+[workspace]
+resolver = "3"
+members = [
+    "crates/error-handling",
+    "crates/telemetry",
+    "examples/beginner",
+    "examples/std-library",
+    "examples/game-loop",
+    "examples/ml-basics",
+    "examples/intermediate",
+    "experiments/memory-layout",
+    "patterns/creational",
+    "patterns/rust-specific",
+    "applications/todo-cli",
+    "examples/concurrency",
+    "examples/async-internals",
+    "examples/async-patterns",
+    "benchmarks",
+    "examples/unsafe-rust",
+    "experiments/allocation-analysis",
+    "examples/ffi",
+    "examples/macros-derive",
+    "examples/macros",
+    "examples/traits",
+    "patterns/structural",
+    "patterns/behavioral",
+    "examples/hexagonal",
+    "applications/calculator",
+    "applications/unit-converter",
+    "applications/text-analyzer",
+    "applications/json-query",
+    "applications/file-organizer",
+    "applications/contacts",
+    "applications/expenses",
+    "applications/bookmarks",
+    "applications/log-analyzer",
+    "applications/tcp-kv",
+    "applications/config-tool",
+    "applications/job-processor",
+    "applications/ws-chat",
+    "applications/notes-client",
+    "applications/downloader",
+    "applications/kvdb",
+    "applications/ttl-cache",
+    "applications/search-engine",
+    "applications/dataflow",
+    "applications/reverse-proxy",
+    "applications/scheduler",
+    "applications/notifier",
+    "applications/metrics-collector",
+    "applications/dataproc",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# Lowest version declared, not verified: rusqlite >= 0.41 (needed for RUSTSEC-2026-0459) requires
+# 1.89 (D-023); proptest 1.12 requires 1.88. Only the
+# toolchain listed in VERIFICATION.md was actually run.
+rust-version = "1.89"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+proc-macro2 = "1.0.107"
+quote = "1.0.47"
+syn = { version = "3.0.10", default-features = false, features = ["derive", "parsing", "printing", "proc-macro"] }
+cc = "1.14.0"
+# Versions resolved from crates.io on 2026-12-12 (see DECISIONS.md, D-006).
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive", "env"] }
+proptest = "1.12.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tempfile = "3.27.0"
+thiserror = "2.0.21"
+# Added in Execution 2; versions resolved with `cargo info` on 2026-12-13.
+criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
+loom = "0.7.3"
+rayon = "1.12.0"
+tokio = { version = "1.54.2", default-features = false }
+tokio-util = { version = "0.7.20", default-features = false }
+# Added in Execution 3 (Phase 7). >= 0.41 bundles SQLite 3.54 (fixes RUSTSEC-2026-0459); D-023.
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+toml = "1.2.3"
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "query", "tokio", "ws"] }
+# Direct dependency only for `LengthLimitError` (already in the tree through axum).
+http-body-util = "0.1.5"
+# HMAC for webhook signatures: the crypto library rustls (via reqwest) already compiles; ring-compatible API.
+aws-lc-rs = "1.20.0"
+futures-util = { version = "0.3.34", default-features = false, features = ["sink", "std"] }
+tokio-tungstenite = "0.29.0"
+# rustls (aws-lc-rs provider) for TLS; no native OpenSSL needed.
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "http2", "json", "stream"] }  # same major as axum 0.8.9 uses internally
+# Added in Execution 3 (T-092): same versions as the standalone production apps use.
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["json", "env-filter"] }
+
+# Internal crates
+error-handling = { path = "crates/error-handling" }
+intermediate-examples = { path = "examples/intermediate" }
+concurrency-examples = { path = "examples/concurrency" }
+unsafe-rust = { path = "examples/unsafe-rust" }
+macros-derive = { path = "examples/macros-derive" }
+
+[workspace.lints.rust]
+unsafe_code = "deny"            # crates that need unsafe opt out explicitly and document why
+missing_docs = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+# `--cfg loom` is used for Loom model-checking builds (examples/concurrency, T-055).
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(loom)"] }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"            # allowed in tests via clippy.toml
+dbg_macro = "warn"
+todo = "warn"
+undocumented_unsafe_blocks = "warn"
+semicolon_if_nothing_returned = "warn"
+redundant_clone = "warn"
+needless_pass_by_value = "warn"
+manual_let_else = "warn"
+
+[profile.release]
+# Defaults are kept intentionally; see docs/10-performance for LTO/PGO trade-offs.
+debug = "line-tables-only"      # usable backtraces and profiles without full debuginfo
+
+[profile.release-small]
+inherits = "release"
+opt-level = "z"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

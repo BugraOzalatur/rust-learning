@@ -1,0 +1,15 @@
+[package]
+name = "infrastructure"
+description = "Adapters implementing application ports (in-memory, file)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+application.workspace = true
+domain.workspace = true
+
+[lints]
+workspace = true

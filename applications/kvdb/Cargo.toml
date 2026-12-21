@@ -1,0 +1,20 @@
+[package]
+name = "kvdb"
+description = "Advanced application: persistent log-structured key-value store with checksums, crash recovery and compaction."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,6 @@
+# Stable by default (AGENTS.md rule 1). The exact version validated is recorded
+# in VERIFICATION.md; nightly-only material lives in isolated workspaces.
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

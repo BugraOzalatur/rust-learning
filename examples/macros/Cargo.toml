@@ -1,0 +1,14 @@
+[package]
+name = "macros-examples"
+description = "Declarative macros and a procedural derive in use, for docs/12-macros."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+macros-derive.workspace = true
+
+[lints]
+workspace = true

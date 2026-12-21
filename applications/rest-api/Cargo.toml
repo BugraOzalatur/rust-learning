@@ -1,0 +1,54 @@
+# Standalone workspace (D-026): sqlx 0.8 declares an optional `libsqlite3-sys` that conflicts with
+# rusqlite's in the handbook's root workspace (Cargo checks `links` across optional dependencies).
+[workspace]
+
+[package]
+name = "rest-api"
+description = "Production application A: REST API with axum, PostgreSQL, auth, validation, pagination, rate limiting and observability."
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "MIT"
+publish = false
+
+[dependencies]
+anyhow = "1.0.105"
+argon2 = "0.5.3"
+aws-lc-rs = "1.20.0"
+axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "query", "tokio"] }
+clap = { version = "4.6.10", features = ["derive", "env"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+# sqlx stays on 0.8: 0.9 needs Rust 1.94 (> this crate's MSRV 1.89).
+sqlx = { version = "0.8.6", default-features = false, features = ["runtime-tokio", "tls-rustls-aws-lc-rs", "postgres", "macros", "migrate", "uuid", "time"] }
+thiserror = "2.0.21"
+time = { version = "0.3.55", features = ["serde", "formatting", "parsing", "macros"] }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros", "sync", "time", "net", "signal"] }
+tower-http = { version = "0.6.11", features = ["trace", "request-id", "timeout", "util"] }
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["json", "env-filter"] }
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+
+[dev-dependencies]
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json"] }
+# aws-lc-rs instead of the default ring backend: one crypto library in the build.
+testcontainers-modules = { version = "0.15.0", default-features = false, features = ["postgres", "aws-lc-rs"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+dbg_macro = "warn"
+todo = "warn"
+semicolon_if_nothing_returned = "warn"
+redundant_clone = "warn"
+needless_pass_by_value = "warn"
+manual_let_else = "warn"
+
+[profile.release]
+debug = "line-tables-only"
